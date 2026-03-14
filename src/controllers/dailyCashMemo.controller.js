@@ -82,6 +82,8 @@ export const getDailyCashMemoByDate = async (req, res, next) => {
           date: targetDate,
           creditEntries: [],
           debitEntries: [],
+          creditDastiEntries: [],
+          debitDastiEntries: [],
           previousBalance: 0,
           notes: ''
         },
@@ -94,7 +96,9 @@ export const getDailyCashMemoByDate = async (req, res, next) => {
     const sortedMemo = {
       ...memo.toObject(),
       creditEntries: memo.creditEntries.sort((a, b) => new Date(b.createdAt || b._id.getTimestamp()) - new Date(a.createdAt || a._id.getTimestamp())),
-      debitEntries: memo.debitEntries.sort((a, b) => new Date(b.createdAt || b._id.getTimestamp()) - new Date(a.createdAt || a._id.getTimestamp()))
+      debitEntries: memo.debitEntries.sort((a, b) => new Date(b.createdAt || b._id.getTimestamp()) - new Date(a.createdAt || a._id.getTimestamp())),
+      creditDastiEntries: memo.creditDastiEntries.sort((a, b) => new Date(b.createdAt || b._id.getTimestamp()) - new Date(a.createdAt || a._id.getTimestamp())),
+      debitDastiEntries: memo.debitDastiEntries.sort((a, b) => new Date(b.createdAt || b._id.getTimestamp()) - new Date(a.createdAt || a._id.getTimestamp()))
     };
 
     sendSuccess(res, { memo: sortedMemo }, 'Daily cash memo retrieved successfully');
@@ -136,7 +140,7 @@ export const getPreviousBalance = async (req, res, next) => {
  */
 export const createDailyCashMemo = async (req, res, next) => {
   try {
-    const { date, creditEntries, debitEntries, previousBalance, notes } = req.body;
+    const { date, creditEntries, debitEntries, creditDastiEntries, debitDastiEntries, previousBalance, notes } = req.body;
 
     // Check if memo already exists for this date
     const existingMemo = await DailyCashMemo.findOne({ date: new Date(date) });
@@ -148,6 +152,8 @@ export const createDailyCashMemo = async (req, res, next) => {
       date: new Date(date),
       creditEntries: creditEntries || [],
       debitEntries: debitEntries || [],
+      creditDastiEntries: creditDastiEntries || [],
+      debitDastiEntries: debitDastiEntries || [],
       previousBalance: previousBalance || 0,
       notes: notes || '',
       createdBy: req.user.id
@@ -172,11 +178,13 @@ export const updateDailyCashMemo = async (req, res, next) => {
       throw new NotFoundError('Daily cash memo');
     }
 
-    const { creditEntries, debitEntries, previousBalance, notes } = req.body;
+    const { creditEntries, debitEntries, creditDastiEntries, debitDastiEntries, previousBalance, notes } = req.body;
 
     // Update fields
     if (creditEntries !== undefined) memo.creditEntries = creditEntries;
     if (debitEntries !== undefined) memo.debitEntries = debitEntries;
+    if (creditDastiEntries !== undefined) memo.creditDastiEntries = creditDastiEntries;
+    if (debitDastiEntries !== undefined) memo.debitDastiEntries = debitDastiEntries;
     if (previousBalance !== undefined) memo.previousBalance = previousBalance;
     if (notes !== undefined) memo.notes = notes;
 

@@ -51,6 +51,16 @@ const dailyCashMemoSchema = new mongoose.Schema(
       type: [cashEntrySchema],
       default: []
     },
+    // Credit Dasti entries
+    creditDastiEntries: {
+      type: [cashEntrySchema],
+      default: []
+    },
+    // Debit Dasti entries
+    debitDastiEntries: {
+      type: [cashEntrySchema],
+      default: []
+    },
     // Calculated closing balance
     closingBalance: {
       type: Number,
@@ -87,6 +97,16 @@ dailyCashMemoSchema.virtual('totalCredit').get(function() {
 // Virtual for total debit
 dailyCashMemoSchema.virtual('totalDebit').get(function() {
   return this.debitEntries.reduce((sum, entry) => sum + (entry.amount || 0), 0);
+});
+
+// Virtual for total credit Dasti
+dailyCashMemoSchema.virtual('totalCreditDasti').get(function() {
+  return this.creditDastiEntries.reduce((sum, entry) => sum + (entry.amount || 0), 0);
+});
+
+// Virtual for total debit Dasti
+dailyCashMemoSchema.virtual('totalDebitDasti').get(function() {
+  return this.debitDastiEntries.reduce((sum, entry) => sum + (entry.amount || 0), 0);
 });
 
 // Calculate closing balance before saving

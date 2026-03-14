@@ -29,6 +29,36 @@ const cashEntryValidator = [
   
   body('debitEntries.*.amount')
     .optional()
+    .isFloat({ min: 0 }).withMessage('Amount must be a positive number'),
+
+  body('creditDastiEntries.*.name')
+    .optional()
+    .trim()
+    .notEmpty().withMessage('Credit Dasti entry name is required')
+    .isLength({ max: 200 }).withMessage('Name cannot be more than 200 characters'),
+  
+  body('creditDastiEntries.*.description')
+    .optional()
+    .trim()
+    .isLength({ max: 500 }).withMessage('Description cannot be more than 500 characters'),
+  
+  body('creditDastiEntries.*.amount')
+    .optional()
+    .isFloat({ min: 0 }).withMessage('Amount must be a positive number'),
+  
+  body('debitDastiEntries.*.name')
+    .optional()
+    .trim()
+    .notEmpty().withMessage('Debit Dasti entry name is required')
+    .isLength({ max: 200 }).withMessage('Name cannot be more than 200 characters'),
+  
+  body('debitDastiEntries.*.description')
+    .optional()
+    .trim()
+    .isLength({ max: 500 }).withMessage('Description cannot be more than 500 characters'),
+  
+  body('debitDastiEntries.*.amount')
+    .optional()
     .isFloat({ min: 0 }).withMessage('Amount must be a positive number')
 ];
 
@@ -48,6 +78,14 @@ export const createDailyCashMemoValidator = [
   body('debitEntries')
     .optional()
     .isArray().withMessage('Debit entries must be an array'),
+
+  body('creditDastiEntries')
+    .optional()
+    .isArray().withMessage('Credit Dasti entries must be an array'),
+  
+  body('debitDastiEntries')
+    .optional()
+    .isArray().withMessage('Debit Dasti entries must be an array'),
   
   body('notes')
     .optional()
@@ -69,6 +107,14 @@ export const updateDailyCashMemoValidator = [
   body('debitEntries')
     .optional()
     .isArray().withMessage('Debit entries must be an array'),
+
+  body('creditDastiEntries')
+    .optional()
+    .isArray().withMessage('Credit Dasti entries must be an array'),
+  
+  body('debitDastiEntries')
+    .optional()
+    .isArray().withMessage('Debit Dasti entries must be an array'),
   
   body('notes')
     .optional()
